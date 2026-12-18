@@ -14,6 +14,10 @@ export const env = {
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:3000",
   corsOrigins: parseOrigins(process.env.CORS_ORIGIN),
   adminApiKey: process.env.ADMIN_API_KEY || "",
+  adminEmail: process.env.ADMIN_EMAIL?.trim().toLowerCase() || "",
+  adminPassword: process.env.ADMIN_PASSWORD || "",
+  jwtSecret: process.env.JWT_SECRET || "",
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   smtp: {
     host: process.env.SMTP_HOST?.trim() || "",
     port: Number(process.env.SMTP_PORT) || 587,

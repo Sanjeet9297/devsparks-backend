@@ -2,12 +2,14 @@ import http from "node:http";
 import app from "./src/app.js";
 import { connectDB, disconnectDB } from "./src/config/db.js";
 import { env } from "./src/config/env.js";
+import { seedAdmin } from "./src/utils/seedAdmin.js";
 
 let server;
 
 async function startServer() {
   try {
     await connectDB();
+    await seedAdmin();
 
     server = http.createServer(app);
     server.listen(env.port, () => {

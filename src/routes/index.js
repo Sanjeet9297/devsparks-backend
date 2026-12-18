@@ -1,6 +1,8 @@
 import { Router } from "express";
 import mongoose from "mongoose";
-import contactRoutes from "./contactRoutes.js";
+import authRoutes from "./authRoutes.js";
+import adminRoutes from "./adminRoutes.js";
+import publicRoutes from "./publicRoutes.js";
 
 const router = Router();
 
@@ -26,6 +28,8 @@ router.get("/health", (req, res) => {
   });
 });
 
-router.use("/contact", contactRoutes);
+router.use("/auth", authRoutes);
+router.use("/admin", adminRoutes);
+router.use("/", publicRoutes);
 
 export default router;

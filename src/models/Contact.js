@@ -10,7 +10,7 @@ export const SERVICE_OPTIONS = [
   "Something else",
 ];
 
-export const STATUS_OPTIONS = ["new", "reviewed", "replied"];
+export const STATUS_OPTIONS = ["new", "read", "replied", "archived"];
 
 const contactSchema = new mongoose.Schema(
   {
@@ -47,6 +47,12 @@ const contactSchema = new mongoose.Schema(
       type: String,
       enum: STATUS_OPTIONS,
       default: "new",
+    },
+    adminNotes: {
+      type: String,
+      trim: true,
+      maxlength: [2000, "Admin notes must be at most 2000 characters"],
+      default: "",
     },
     ipAddress: {
       type: String,

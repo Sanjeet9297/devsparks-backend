@@ -20,8 +20,9 @@ app.use(
       }
       return callback(new Error(`CORS: Origin ${origin} is not allowed`));
     },
-    methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "x-api-key"],
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-api-key"],
+    credentials: true,
   })
 );
 
