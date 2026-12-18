@@ -26,7 +26,7 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "10kb" }));
+app.use(express.json({ limit: "2mb" }));
 
 app.use("/api/v1", apiRoutes);
 
