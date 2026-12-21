@@ -13,7 +13,11 @@ export async function connectDB() {
 
   if (!connectionPromise) {
     connectionPromise = mongoose
-      .connect(env.mongoUri)
+      .connect(env.mongoUri, {
+        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: 20000,
+      })
       .then((conn) => {
         console.log(`MongoDB connected: ${conn.connection.host}`);
         return conn;
