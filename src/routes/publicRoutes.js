@@ -40,7 +40,11 @@ router.get("/public/testimonials", async (req, res) => {
 });
 
 router.get("/public/settings", async (req, res) => {
-  const data = await SiteSettings.findOne().lean();
+  res.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
+  let data = await SiteSettings.findOne().lean();
+  if (!data) {
+    data = await SiteSettings.create({});
+  }
   res.json({ success: true, data });
 });
 
