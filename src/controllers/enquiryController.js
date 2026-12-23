@@ -7,7 +7,11 @@ import { logActivity } from "../utils/logActivity.js";
 export const createEnquirySchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().trim().email("Please provide a valid email address").transform((v) => v.toLowerCase()),
+  phone: z.string().trim().max(30).optional().default(""),
+  company: z.string().trim().max(120).optional().default(""),
   service: z.enum(SERVICE_OPTIONS, { error: "Please select a valid service option" }),
+  budget: z.string().trim().max(80).optional().default(""),
+  timeline: z.string().trim().max(80).optional().default(""),
   message: z.string().trim().min(10, "Message must be at least 10 characters").max(2000),
 });
 
@@ -23,12 +27,16 @@ export const updateEnquirySchema = z
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export async function createPublicEnquiry(req, res) {
-  const { name, email, service, message } = req.body;
+  const { name, email, phone, company, service, budget, timeline, message } = req.body;
 
   const enquiry = await Contact.create({
     name,
     email,
+    phone: phone || "",
+    company: company || "",
     service,
+    budget: budget || "",
+    timeline: timeline || "",
     message,
     ipAddress: req.ip,
     userAgent: req.get("user-agent") || undefined,

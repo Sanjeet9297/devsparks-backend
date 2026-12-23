@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
 
 export const SERVICE_OPTIONS = [
+  "Web Development",
+  "Mobile App Development",
+  "Custom Software Development",
+  "AI Development & Automation",
+  "SaaS Development",
+  "E-commerce Development",
   "Website design & development",
   "Mobile app development",
   "AI & automation",
@@ -8,6 +14,24 @@ export const SERVICE_OPTIONS = [
   "E-commerce",
   "SaaS / MVP",
   "Something else",
+];
+
+export const BUDGET_OPTIONS = [
+  "₹0 – ₹5,000",
+  "₹5,000 – ₹10,000",
+  "₹10,000 – ₹20,000",
+  "₹20,000 – ₹50,000",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000 – ₹3,00,000",
+  "Above ₹3,00,000",
+  "Not Decided Yet",
+];
+
+export const TIMELINE_OPTIONS = [
+  "Immediately",
+  "Within 2–4 Weeks",
+  "Within 1–3 Months",
+  "Just Exploring",
 ];
 
 export const STATUS_OPTIONS = ["new", "read", "replied", "archived"];
@@ -35,6 +59,30 @@ const contactSchema = new mongoose.Schema(
         values: SERVICE_OPTIONS,
         message: "Please select a valid service option",
       },
+    },
+    phone: {
+      type: String,
+      trim: true,
+      maxlength: [30, "Phone number must be at most 30 characters"],
+      default: "",
+    },
+    company: {
+      type: String,
+      trim: true,
+      maxlength: [120, "Company name must be at most 120 characters"],
+      default: "",
+    },
+    budget: {
+      type: String,
+      trim: true,
+      maxlength: [80, "Budget must be at most 80 characters"],
+      default: "",
+    },
+    timeline: {
+      type: String,
+      trim: true,
+      maxlength: [80, "Timeline must be at most 80 characters"],
+      default: "",
     },
     message: {
       type: String,
