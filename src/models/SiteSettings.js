@@ -28,7 +28,11 @@ const siteSettingsSchema = new mongoose.Schema(
       trim: true,
       default: "https://www.instagram.com/devsparks.in/",
     },
-    linkedinUrl: { type: String, trim: true, default: "" },
+    linkedinUrl: {
+      type: String,
+      trim: true,
+      default: "https://www.linkedin.com/company/devsparks-in/",
+    },
     githubUrl: { type: String, trim: true, default: "" },
     maintenanceMode: { type: Boolean, default: false },
 
