@@ -73,7 +73,14 @@ export async function listEnquiries(req, res) {
   }
   if (typeof search === "string" && search.trim().length > 0) {
     const regex = new RegExp(escapeRegex(search.trim()), "i");
-    filter.$or = [{ name: regex }, { email: regex }, { message: regex }];
+    filter.$or = [
+      { name: regex },
+      { email: regex },
+      { phone: regex },
+      { company: regex },
+      { budget: regex },
+      { message: regex },
+    ];
   }
 
   const sortOrder = sort === "oldest" ? { createdAt: 1 } : { createdAt: -1 };
