@@ -21,7 +21,7 @@ const siteSettingsSchema = new mongoose.Schema(
     siteName: { type: String, trim: true, default: "DevSparks" },
     tagline: { type: String, trim: true, default: "Innovate • Build • Grow" },
     contactEmail: { type: String, trim: true, default: "hello@devsparks.in" },
-    contactPhone: { type: String, trim: true, default: "" },
+    contactPhone: { type: String, trim: true, default: "+91 92976 16440" },
     contactLocation: { type: String, trim: true, default: "New Delhi, India" },
     instagram: {
       type: String,
@@ -37,17 +37,33 @@ const siteSettingsSchema = new mongoose.Schema(
     maintenanceMode: { type: Boolean, default: false },
 
     // Hero Section
-    heroTitle: { type: String, trim: true, default: "Build Your Dream Project" },
-    heroHighlight: { type: String, trim: true, default: "with DevSparks" },
+    heroTitle: {
+      type: String,
+      trim: true,
+      default: "Affordable Website Development",
+    },
+    heroHighlight: {
+      type: String,
+      trim: true,
+      default: "for Startups & Small Businesses.",
+    },
     heroSubtitle: {
       type: String,
       trim: true,
       default:
-        "We craft innovative web and mobile solutions that help your business grow in the digital world.",
+        "We help businesses build professional websites, e-commerce stores and custom web applications at affordable prices.",
     },
-    heroImageUrl: { type: String, trim: true, default: "/images/laptop.png" },
-    heroPrimaryCta: { type: String, trim: true, default: "Let's Work Together" },
-    heroSecondaryCta: { type: String, trim: true, default: "Explore Our Work" },
+    heroImageUrl: {
+      type: String,
+      trim: true,
+      default: "/images/Innovate Build Grow_ Neon Coding Laptop.png",
+    },
+    heroPrimaryCta: {
+      type: String,
+      trim: true,
+      default: "Let's Discuss Your Project",
+    },
+    heroSecondaryCta: { type: String, trim: true, default: "View Our Work" },
 
     // Stats Strip
     stats: {
